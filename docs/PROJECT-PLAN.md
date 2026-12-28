@@ -60,13 +60,13 @@ An institute can run a full tuition month:
 
 ## Roles
 
-| Action | Super admin | Owner | Employee | Teacher |
-| --- | --- | --- | --- | --- |
-| Manage institutes and plans | Yes | Own profile | No | No |
-| Manage students and classes | No | Yes | Grant | Roster view |
-| Scan and record entrance | No | Yes | Grant | No |
-| Collect fees and issue receipts | No | Yes | Grant | No |
-| Read financial reports | Platform only | Yes | Grant | Own ledger |
+| Action                          | Super admin   | Owner       | Employee | Teacher     |
+| ------------------------------- | ------------- | ----------- | -------- | ----------- |
+| Manage institutes and plans     | Yes           | Own profile | No       | No          |
+| Manage students and classes     | No            | Yes         | Grant    | Roster view |
+| Scan and record entrance        | No            | Yes         | Grant    | No          |
+| Collect fees and issue receipts | No            | Yes         | Grant    | No          |
+| Read financial reports          | Platform only | Yes         | Grant    | Own ledger  |
 
 ## Student registration
 
@@ -95,13 +95,13 @@ Required parent fields:
 
 ## UI templates
 
-| Screen | Template |
-| --- | --- |
-| Institute overview | `docs/ui-templates/01-Dashboard.png` |
+| Screen               | Template                                        |
+| -------------------- | ----------------------------------------------- |
+| Institute overview   | `docs/ui-templates/01-Dashboard.png`            |
 | Student registration | `docs/ui-templates/02-Student-registration.png` |
-| QR attendance | `docs/ui-templates/03-QR-attendance.png` |
-| Payments | `docs/ui-templates/04-Payments.png` |
-| Teacher schedule | `docs/ui-templates/05-Teacher-schedule.png` |
-| Platform billing | `docs/ui-templates/06-Platform-billing.png` |
+| QR attendance        | `docs/ui-templates/03-QR-attendance.png`        |
+| Payments             | `docs/ui-templates/04-Payments.png`             |
+| Teacher schedule     | `docs/ui-templates/05-Teacher-schedule.png`     |
+| Platform billing     | `docs/ui-templates/06-Platform-billing.png`     |
 
 The registration template already shows guardian name and mobile. Version 1.1 makes those fields mandatory and connects them to the payment notice.

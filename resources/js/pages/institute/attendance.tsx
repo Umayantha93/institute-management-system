@@ -17,11 +17,30 @@ type Props = {
     session: Session | null;
     counts: { present: number; late: number; unmarked: number; total: number };
     recent: { name: string; initials: string; time: string; result: string }[];
-    roster: { name: string; admission_no: string; result: string; time: string | null; token: string | null }[];
-    flashScan?: { ok: boolean; title: string; detail: string; time?: string } | null;
+    roster: {
+        name: string;
+        admission_no: string;
+        result: string;
+        time: string | null;
+        token: string | null;
+    }[];
+    flashScan?: {
+        ok: boolean;
+        title: string;
+        detail: string;
+        time?: string;
+    } | null;
 };
 
-export default function Attendance({ today, sessions, session, counts, recent, roster, flashScan }: Props) {
+export default function Attendance({
+    today,
+    sessions,
+    session,
+    counts,
+    recent,
+    roster,
+    flashScan,
+}: Props) {
     const form = useForm({
         session_id: session?.id ?? 0,
         token: '',
@@ -46,7 +65,11 @@ export default function Attendance({ today, sessions, session, counts, recent, r
                 {session && (
                     <button
                         className="rounded-lg bg-blue-600 px-3 py-2 text-sm font-medium text-white"
-                        onClick={() => router.post('/attendance/close', { session_id: session.id })}
+                        onClick={() =>
+                            router.post('/attendance/close', {
+                                session_id: session.id,
+                            })
+                        }
                     >
                         Close session
                     </button>
@@ -57,7 +80,11 @@ export default function Attendance({ today, sessions, session, counts, recent, r
                     <select
                         className="rounded-lg border border-slate-200 px-2 py-1"
                         value={session.id}
-                        onChange={(event) => router.get('/attendance', { session: event.target.value })}
+                        onChange={(event) =>
+                            router.get('/attendance', {
+                                session: event.target.value,
+                            })
+                        }
                     >
                         {sessions.map((item) => (
                             <option key={item.id} value={item.id}>
@@ -70,25 +97,38 @@ export default function Attendance({ today, sessions, session, counts, recent, r
                         {session.starts_at} – {session.ends_at}
                     </span>
                     <span>{session.teacher}</span>
-                    <span className="capitalize text-emerald-600">{session.status}</span>
+                    <span className="text-emerald-600 capitalize">
+                        {session.status}
+                    </span>
                 </div>
             )}
             <div className="grid gap-4 lg:grid-cols-2">
                 <div className="rounded-2xl border border-slate-200 bg-white p-5">
                     <h2 className="font-semibold">Scan class card</h2>
-                    <p className="mb-4 text-sm text-slate-500">Paste a card token from the student profile, or use a USB scanner.</p>
+                    <p className="mb-4 text-sm text-slate-500">
+                        Paste a card token from the student profile, or use a
+                        USB scanner.
+                    </p>
                     <form onSubmit={scan} className="flex gap-2">
                         <input
                             className="flex-1 rounded-lg border border-slate-200 px-3 py-2 text-sm"
                             placeholder="Card token"
                             value={form.data.token}
-                            onChange={(event) => form.setData('token', event.target.value)}
+                            onChange={(event) =>
+                                form.setData('token', event.target.value)
+                            }
                         />
-                        <button className="rounded-lg bg-blue-600 px-3 py-2 text-sm font-medium text-white">Scan</button>
+                        <button className="rounded-lg bg-blue-600 px-3 py-2 text-sm font-medium text-white">
+                            Scan
+                        </button>
                     </form>
                     {flashScan && (
-                        <div className={`mt-4 rounded-xl px-4 py-3 ${flashScan.ok ? 'bg-emerald-50 text-emerald-800' : 'bg-rose-50 text-rose-800'}`}>
-                            <div className="font-semibold">{flashScan.title}</div>
+                        <div
+                            className={`mt-4 rounded-xl px-4 py-3 ${flashScan.ok ? 'bg-emerald-50 text-emerald-800' : 'bg-rose-50 text-rose-800'}`}
+                        >
+                            <div className="font-semibold">
+                                {flashScan.title}
+                            </div>
                             <div className="text-sm">{flashScan.detail}</div>
                         </div>
                     )}
@@ -98,7 +138,10 @@ export default function Attendance({ today, sessions, session, counts, recent, r
                                 key={row.admission_no}
                                 type="button"
                                 className="block w-full rounded-lg bg-slate-50 px-3 py-2 text-left text-xs text-slate-600"
-                                onClick={() => row.token && form.setData('token', row.token)}
+                                onClick={() =>
+                                    row.token &&
+                                    form.setData('token', row.token)
+                                }
                             >
                                 Use token for {row.name}
                             </button>
@@ -113,7 +156,10 @@ export default function Attendance({ today, sessions, session, counts, recent, r
                         </span>
                     </div>
                     <div className="mb-3 h-2 overflow-hidden rounded-full bg-slate-100">
-                        <div className="h-full bg-blue-600" style={{ width: `${pct}%` }} />
+                        <div
+                            className="h-full bg-blue-600"
+                            style={{ width: `${pct}%` }}
+                        />
                     </div>
                     <div className="mb-4 flex gap-4 text-xs text-slate-500">
                         <span>{counts.present} Present</span>
@@ -123,9 +169,14 @@ export default function Attendance({ today, sessions, session, counts, recent, r
                     <h3 className="mb-2 text-sm font-medium">Recent scans</h3>
                     <div className="space-y-2">
                         {recent.map((row) => (
-                            <div key={row.name + row.time} className="flex items-center justify-between text-sm">
+                            <div
+                                key={row.name + row.time}
+                                className="flex items-center justify-between text-sm"
+                            >
                                 <span>{row.name}</span>
-                                <span className="text-slate-500">{row.time}</span>
+                                <span className="text-slate-500">
+                                    {row.time}
+                                </span>
                                 <span className="capitalize">{row.result}</span>
                             </div>
                         ))}

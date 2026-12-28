@@ -5,7 +5,13 @@ export default function Reports({
     rows,
 }: {
     month: string;
-    rows: { class: string; teacher: string | null; paid: string; teacher_share: string; institute_share: string }[];
+    rows: {
+        class: string;
+        teacher: string | null;
+        paid: string;
+        teacher_share: string;
+        institute_share: string;
+    }[];
 }) {
     return (
         <>
@@ -25,12 +31,19 @@ export default function Reports({
                     </thead>
                     <tbody>
                         {rows.map((row) => (
-                            <tr key={row.class} className="border-t border-slate-100">
+                            <tr
+                                key={row.class}
+                                className="border-t border-slate-100"
+                            >
                                 <td className="px-4 py-3">{row.class}</td>
                                 <td className="px-4 py-3">{row.teacher}</td>
                                 <td className="px-4 py-3">{row.paid}</td>
-                                <td className="px-4 py-3">{row.teacher_share}</td>
-                                <td className="px-4 py-3">{row.institute_share}</td>
+                                <td className="px-4 py-3">
+                                    {row.teacher_share}
+                                </td>
+                                <td className="px-4 py-3">
+                                    {row.institute_share}
+                                </td>
                             </tr>
                         ))}
                     </tbody>

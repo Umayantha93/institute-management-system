@@ -11,7 +11,13 @@ type Student = {
     classes: string[];
 };
 
-export default function StudentsIndex({ students, q }: { students: Student[]; q: string }) {
+export default function StudentsIndex({
+    students,
+    q,
+}: {
+    students: Student[];
+    q: string;
+}) {
     const [query, setQuery] = useState(q);
 
     function search(event: FormEvent) {
@@ -25,9 +31,15 @@ export default function StudentsIndex({ students, q }: { students: Student[]; q:
             <div className="mb-6 flex items-center justify-between">
                 <div>
                     <h1 className="text-2xl font-semibold">Students</h1>
-                    <p className="text-sm text-slate-500">Search by student, admission number, parent name or mobile.</p>
+                    <p className="text-sm text-slate-500">
+                        Search by student, admission number, parent name or
+                        mobile.
+                    </p>
                 </div>
-                <Link href="/students/create" className="rounded-lg bg-blue-600 px-3 py-2 text-sm font-medium text-white">
+                <Link
+                    href="/students/create"
+                    className="rounded-lg bg-blue-600 px-3 py-2 text-sm font-medium text-white"
+                >
                     Add student
                 </Link>
             </div>
@@ -51,18 +63,30 @@ export default function StudentsIndex({ students, q }: { students: Student[]; q:
                     </thead>
                     <tbody>
                         {students.map((student) => (
-                            <tr key={student.id} className="border-t border-slate-100">
+                            <tr
+                                key={student.id}
+                                className="border-t border-slate-100"
+                            >
                                 <td className="px-4 py-3">
-                                    <Link href={`/students/${student.id}`} className="font-medium text-blue-700">
+                                    <Link
+                                        href={`/students/${student.id}`}
+                                        className="font-medium text-blue-700"
+                                    >
                                         {student.full_name}
                                     </Link>
                                     <div className="text-xs text-slate-500">
                                         {student.admission_no} · {student.grade}
                                     </div>
                                 </td>
-                                <td className="px-4 py-3">{student.parent_name}</td>
-                                <td className="px-4 py-3">{student.parent_mobile}</td>
-                                <td className="px-4 py-3">{student.classes.join(', ')}</td>
+                                <td className="px-4 py-3">
+                                    {student.parent_name}
+                                </td>
+                                <td className="px-4 py-3">
+                                    {student.parent_mobile}
+                                </td>
+                                <td className="px-4 py-3">
+                                    {student.classes.join(', ')}
+                                </td>
                             </tr>
                         ))}
                     </tbody>

@@ -22,27 +22,82 @@ type Workspace = {
 } | null;
 
 const instituteNav = [
-    { href: '/overview', label: 'Overview', icon: LayoutGrid, group: 'Workspace' },
+    {
+        href: '/overview',
+        label: 'Overview',
+        icon: LayoutGrid,
+        group: 'Workspace',
+    },
     { href: '/students', label: 'Students', icon: Users, group: 'Workspace' },
     { href: '/classes', label: 'Classes', icon: BookOpen, group: 'Workspace' },
-    { href: '/attendance', label: 'Attendance', icon: QrCode, group: 'Workspace' },
-    { href: '/schedule', label: 'Schedule', icon: CalendarDays, group: 'Workspace' },
-    { href: '/payments', label: 'Payments', icon: CreditCard, group: 'Finance' },
-    { href: '/payouts', label: 'Teacher payouts', icon: Wallet, group: 'Finance' },
+    {
+        href: '/attendance',
+        label: 'Attendance',
+        icon: QrCode,
+        group: 'Workspace',
+    },
+    {
+        href: '/schedule',
+        label: 'Schedule',
+        icon: CalendarDays,
+        group: 'Workspace',
+    },
+    {
+        href: '/payments',
+        label: 'Payments',
+        icon: CreditCard,
+        group: 'Finance',
+    },
+    {
+        href: '/payouts',
+        label: 'Teacher payouts',
+        icon: Wallet,
+        group: 'Finance',
+    },
     { href: '/reports', label: 'Reports', icon: Receipt, group: 'Finance' },
     { href: '/team', label: 'Team', icon: Users, group: 'Management' },
-    { href: '/settings/institute', label: 'Settings', icon: Settings, group: 'Management' },
+    {
+        href: '/settings/institute',
+        label: 'Settings',
+        icon: Settings,
+        group: 'Management',
+    },
 ];
 
 const teacherNav = [
-    { href: '/teacher/schedule', label: 'My schedule', icon: CalendarDays, group: 'Teacher' },
-    { href: '/teacher/classes', label: 'My classes', icon: BookOpen, group: 'Teacher' },
-    { href: '/teacher/earnings', label: 'My earnings', icon: Wallet, group: 'Teacher' },
+    {
+        href: '/teacher/schedule',
+        label: 'My schedule',
+        icon: CalendarDays,
+        group: 'Teacher',
+    },
+    {
+        href: '/teacher/classes',
+        label: 'My classes',
+        icon: BookOpen,
+        group: 'Teacher',
+    },
+    {
+        href: '/teacher/earnings',
+        label: 'My earnings',
+        icon: Wallet,
+        group: 'Teacher',
+    },
 ];
 
 const platformNav = [
-    { href: '/platform/institutes', label: 'Institutes', icon: Building2, group: 'Platform' },
-    { href: '/platform/billing', label: 'Billing', icon: Receipt, group: 'Platform' },
+    {
+        href: '/platform/institutes',
+        label: 'Institutes',
+        icon: Building2,
+        group: 'Platform',
+    },
+    {
+        href: '/platform/billing',
+        label: 'Billing',
+        icon: Receipt,
+        group: 'Platform',
+    },
 ];
 
 export default function RosterlyLayout({ children }: { children: ReactNode }) {
@@ -88,7 +143,9 @@ export default function RosterlyLayout({ children }: { children: ReactNode }) {
                                 {nav
                                     .filter((item) => item.group === group)
                                     .map((item) => {
-                                        const active = path === item.href || path.startsWith(`${item.href}/`);
+                                        const active =
+                                            path === item.href ||
+                                            path.startsWith(`${item.href}/`);
                                         const Icon = item.icon;
                                         return (
                                             <Link
@@ -111,8 +168,15 @@ export default function RosterlyLayout({ children }: { children: ReactNode }) {
                 </nav>
                 <div className="border-t border-slate-200 px-4 py-4">
                     <div className="text-sm font-medium">{auth.user.name}</div>
-                    <div className="text-xs text-slate-500">{workspace?.title ?? workspace?.role}</div>
-                    <Link href="/logout" method="post" as="button" className="mt-2 text-xs text-slate-500 hover:text-slate-800">
+                    <div className="text-xs text-slate-500">
+                        {workspace?.title ?? workspace?.role}
+                    </div>
+                    <Link
+                        href="/logout"
+                        method="post"
+                        as="button"
+                        className="mt-2 text-xs text-slate-500 hover:text-slate-800"
+                    >
                         Log out
                     </Link>
                 </div>
@@ -120,7 +184,11 @@ export default function RosterlyLayout({ children }: { children: ReactNode }) {
             <div className="flex min-w-0 flex-1 flex-col">
                 <header className="flex h-16 items-center justify-between border-b border-slate-200 bg-white px-6">
                     <div className="text-sm text-slate-500">
-                        {workspace?.role === 'platform' ? 'Platform' : workspace?.role === 'teacher' ? 'Teacher' : 'Workspace'}
+                        {workspace?.role === 'platform'
+                            ? 'Platform'
+                            : workspace?.role === 'teacher'
+                              ? 'Teacher'
+                              : 'Workspace'}
                     </div>
                     <div className="flex items-center gap-3 text-slate-500">
                         <GraduationCap className="size-4" />

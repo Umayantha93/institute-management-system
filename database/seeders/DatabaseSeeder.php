@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Actions\PostPayment;
 use App\Models\Allocation;
 use App\Models\Attendance;
 use App\Models\Card;
@@ -15,7 +16,6 @@ use App\Models\Student;
 use App\Models\Tenant;
 use App\Models\TuitionClass;
 use App\Models\User;
-use App\Actions\PostPayment;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Str;
 

@@ -6,7 +6,12 @@ export default function InstituteSettings({
     students,
     collected,
 }: {
-    tenant: { name: string; city: string | null; timezone: string; platform_fee: string };
+    tenant: {
+        name: string;
+        city: string | null;
+        timezone: string;
+        platform_fee: string;
+    };
     arrears: number;
     students: number;
     collected: string;
@@ -18,7 +23,8 @@ export default function InstituteSettings({
             <div className="rounded-2xl border border-slate-200 bg-white p-5">
                 <div className="font-medium">{tenant.name}</div>
                 <p className="text-sm text-slate-500">
-                    {tenant.city} · {tenant.timezone} · Platform fee {tenant.platform_fee}
+                    {tenant.city} · {tenant.timezone} · Platform fee{' '}
+                    {tenant.platform_fee}
                 </p>
                 <p className="mt-4 text-sm">Students {students}</p>
                 <p className="text-sm">Open charges {arrears}</p>
