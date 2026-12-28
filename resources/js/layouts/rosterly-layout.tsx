@@ -15,12 +15,6 @@ import {
 } from 'lucide-react';
 import type { ReactNode } from 'react';
 
-type Workspace = {
-    role: string;
-    title: string | null;
-    tenant: { name: string; city: string | null } | null;
-} | null;
-
 const instituteNav = [
     {
         href: '/overview',
@@ -102,11 +96,7 @@ const platformNav = [
 
 export default function RosterlyLayout({ children }: { children: ReactNode }) {
     const page = usePage();
-    const { auth, workspace, flash } = page.props as {
-        auth: { user: { name: string } };
-        workspace: Workspace;
-        flash?: { success?: string | null };
-    };
+    const { auth, workspace, flash } = page.props;
     const path = page.url.split('?')[0];
     const nav =
         workspace?.role === 'teacher'

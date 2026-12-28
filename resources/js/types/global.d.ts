@@ -12,6 +12,14 @@ declare module '@inertiajs/core' {
             name: string;
             auth: Auth;
             sidebarOpen: boolean;
+            workspace: {
+                role: string;
+                title: string | null;
+                tenant: { name: string; city: string | null } | null;
+            } | null;
+            flash: {
+                success?: string | null;
+            };
             [key: string]: unknown;
         };
     }
